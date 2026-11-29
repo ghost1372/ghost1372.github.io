@@ -2,6 +2,15 @@
 title: Welcome to DevWinUI Release Notes
 ---
 
+# Version 11.2.0
+Add new Properties for BorderBeam
+Improve and Fix Growl
+Improve and Fix StatusCenter
+Improve MessageBox
+Fix SearchBox
+Fix SidebarView
+The Owner property type in Dialog controls (e.g., MessageBox, WindowedContentDialogOwner, etc.) has changed from Window to AppWindow.
+
 # Version 11.1.0
 - Add Support .Net 11
 - Add StatusCenter
