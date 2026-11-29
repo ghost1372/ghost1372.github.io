@@ -4,6 +4,9 @@ title: Breaking Changes
 
 A breaking change is a change that may require you to make changes to your application in order to avoid disruption to your integration.
 
+# Version 11.2.0
+The Owner property type in Dialog controls (e.g., MessageBox, WindowedContentDialogOwner, etc.) has changed from Window to AppWindow.
+
 # Version 11.0.0
 - ReWrite `Growl`
 - ReWrite `SidebarView`
