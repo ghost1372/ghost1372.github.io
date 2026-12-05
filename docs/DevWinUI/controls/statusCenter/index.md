@@ -69,7 +69,7 @@ public StatusCenterItem AddCard(
     string header,
     string subHeader,
     string message,
-    StatusCenterItemIconKind iconKind,
+    StatusCenterItemIconKind iconKind = StatusCenterItemIconKind.None,
     bool canProvideProgress = true,
     long itemsCount = 0,
     long totalSize = 0,
@@ -83,7 +83,7 @@ public StatusCenterItem AddCard(
 |header|string|Main card text.|
 |subHeader|string|Detailed description shown in the header tooltip; `header` is used when empty.|
 |message|string|Progress text for determinate in-progress cards.|
-|iconKind|`StatusCenterItemIconKind`|Icon for `InProgress` and `Cancelled` cards.|
+|iconKind|`StatusCenterItemIconKind`|Optional; defaults to `None`. Icon for `InProgress` and `Cancelled` cards; ignored when `iconSource` is provided.|
 |canProvideProgress|bool|`false` shows indeterminate progress and hides details.|
 |itemsCount|long|Known or estimated number of items.|
 |totalSize|long|Known or estimated total bytes.|
@@ -217,6 +217,7 @@ public StatusCenterItemProgressModel(
 |Error|
 |Git|
 |InstallFont|
+|None|No icon.|
 
 ### StatusCenterItemKind
 
