@@ -73,7 +73,8 @@ public StatusCenterItem AddCard(
     bool canProvideProgress = true,
     long itemsCount = 0,
     long totalSize = 0,
-    Func<StatusCenterItem, StatusCenterItemProgressModel, (string Header, string SubHeader, string Message)>? update = null)
+    Func<StatusCenterItem, StatusCenterItemProgressModel, (string Header, string SubHeader, string Message)>? update = null,
+    IconSource? iconSource = null)
 ```
 
 |Name|Type|Remark|
@@ -87,6 +88,7 @@ public StatusCenterItem AddCard(
 |itemsCount|long|Known or estimated number of items.|
 |totalSize|long|Known or estimated total bytes.|
 |update|delegate?|Called per progress report; return updated `Header`, `SubHeader`, `Message`.|
+|iconSource|`IconSource?`|Optional custom icon; overrides `iconKind` when provided.|
 
 ## StatusCenterItem
 
