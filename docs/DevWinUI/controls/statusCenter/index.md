@@ -217,7 +217,7 @@ public StatusCenterItemProgressModel(
 |Error|
 |Git|
 |InstallFont|
-|None|No icon.|
+|None|
 
 ### StatusCenterItemKind
 
