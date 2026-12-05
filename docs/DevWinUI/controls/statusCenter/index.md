@@ -69,11 +69,12 @@ public StatusCenterItem AddCard(
     string header,
     string subHeader,
     string message,
-    StatusCenterItemIconKind iconKind,
+    StatusCenterItemIconKind iconKind = StatusCenterItemIconKind.None,
     bool canProvideProgress = true,
     long itemsCount = 0,
     long totalSize = 0,
-    Func<StatusCenterItem, StatusCenterItemProgressModel, (string Header, string SubHeader, string Message)>? update = null)
+    Func<StatusCenterItem, StatusCenterItemProgressModel, (string Header, string SubHeader, string Message)>? update = null,
+    IconSource? iconSource = null)
 ```
 
 |Name|Type|Remark|
@@ -82,11 +83,12 @@ public StatusCenterItem AddCard(
 |header|string|Main card text.|
 |subHeader|string|Detailed description shown in the header tooltip; `header` is used when empty.|
 |message|string|Progress text for determinate in-progress cards.|
-|iconKind|`StatusCenterItemIconKind`|Icon for `InProgress` and `Cancelled` cards.|
+|iconKind|`StatusCenterItemIconKind`|Optional; defaults to `None`. Icon for `InProgress` and `Cancelled` cards; ignored when `iconSource` is provided.|
 |canProvideProgress|bool|`false` shows indeterminate progress and hides details.|
 |itemsCount|long|Known or estimated number of items.|
 |totalSize|long|Known or estimated total bytes.|
 |update|delegate?|Called per progress report; return updated `Header`, `SubHeader`, `Message`.|
+|iconSource|`IconSource?`|Optional custom icon; overrides `iconKind` when provided.|
 
 ## StatusCenterItem
 
@@ -215,6 +217,7 @@ public StatusCenterItemProgressModel(
 |Error|
 |Git|
 |InstallFont|
+|None|No icon.|
 
 ### StatusCenterItemKind
 
