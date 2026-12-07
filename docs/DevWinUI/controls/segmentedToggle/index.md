@@ -1,0 +1,246 @@
+---
+title: SegmentedToggle
+---
+
+`SegmentedToggle` is a single-select segmented control with an animated selection indicator. Use it to switch between a few related views or modes. It is an `ItemsControl`, so you can add `SegmentedToggleItem` children or bind `ItemsSource`.
+
+# SegmentedToggle
+
+## Attributes
+
+| Name | Type | Default |
+|-|-|-|
+|SelectedIndex|int|-1|
+|SelectedItem|object|null|
+|SelectedValue|object|null|
+|SelectedValuePath|string|Empty|
+|Command|ICommand|null|
+|CommandParameter|object|null|
+|Orientation|Orientation|Horizontal|
+|IndicatorStyle|SegmentedToggleIndicatorStyle|Fill|
+|IconPlacement|SegmentedToggleIconPlacement|Left|
+|UnderlinePlacement|SegmentedToggleUnderlinePlacement|Bottom|
+|IsUnderlineTrackVisible|bool|true|
+|IsRailTrackVisible|bool|true|
+|IsCompact|bool|false|
+|SelectionIndicatorBrush|Brush|null|
+|IsSelectionAnimationEnabled|bool|true|
+|IsElasticIndicatorEnabled|bool|true|
+|IsSpotlightEnabled|bool|true|
+|IsDragSelectionEnabled|bool|true|
+
+## Events
+
+| Name | Description |
+|-|-|
+|SelectionChanged|Raised when the selected item changes. Uses `SelectionChangedEventHandler`.|
+
+## Enums
+
+| Enum | Values |
+|-|-|
+|SegmentedToggleIndicatorStyle|Fill, Underline, Raised|
+|SegmentedToggleIconPlacement|Left, Top|
+|SegmentedToggleUnderlinePlacement|Bottom, Top, Left, Right|
+
+> [!NOTE]
+> With `Orientation="Vertical"` and `IndicatorStyle="Underline"` the control becomes a side rail, and `IsRailTrackVisible` controls its track.
+
+# SegmentedToggleItem
+
+## Attributes
+
+| Name | Type | Default |
+|-|-|-|
+|Content|object|null|
+|Icon|IconSource|null|
+|SelectedIcon|IconSource|null|
+|Badge|object|null|
+|IsSelected|bool|false|
+
+`Badge` accepts a number (count badge), `True` (a plain dot) or `null` (no badge).
+
+# Example
+
+```xml
+<dev:SegmentedToggle x:Name="MainToggle"
+                     AutomationProperties.Name="View"
+                     IconPlacement="Left"
+                     IndicatorStyle="Fill"
+                     IsCompact="False"
+                     IsDragSelectionEnabled="True"
+                     IsElasticIndicatorEnabled="True"
+                     IsSelectionAnimationEnabled="True"
+                     IsSpotlightEnabled="True"
+                     SelectedIndex="0">
+    <dev:SegmentedToggleItem Content="Home">
+        <dev:SegmentedToggleItem.Icon>
+            <FontIconSource FontSize="16" Glyph="&#xE80F;" />
+        </dev:SegmentedToggleItem.Icon>
+    </dev:SegmentedToggleItem>
+    <dev:SegmentedToggleItem Content="Search">
+        <dev:SegmentedToggleItem.Icon>
+            <FontIconSource FontSize="16" Glyph="&#xE721;" />
+        </dev:SegmentedToggleItem.Icon>
+    </dev:SegmentedToggleItem>
+    <dev:SegmentedToggleItem Badge="3" Content="Inbox">
+        <dev:SegmentedToggleItem.Icon>
+            <FontIconSource FontSize="16" Glyph="&#xE715;" />
+        </dev:SegmentedToggleItem.Icon>
+    </dev:SegmentedToggleItem>
+</dev:SegmentedToggle>
+```
+
+## Selection
+
+```xml
+<dev:SegmentedToggle x:Name="ModeToggle"
+                     AutomationProperties.Name="Mode"
+                     SelectedIndex="2"
+                     SelectionChanged="ModeToggle_SelectionChanged">
+    <dev:SegmentedToggleItem Content="Off" />
+    <dev:SegmentedToggleItem Content="Auto" />
+    <dev:SegmentedToggleItem Content="On" />
+</dev:SegmentedToggle>
+```
+
+```cs
+private void ModeToggle_SelectionChanged(object sender, SelectionChangedEventArgs e)
+{
+    // SelectedItem is the SegmentedToggleItem, SelectedIndex is its position
+    string selected = (ModeToggle.SelectedItem as ContentControl)?.Content?.ToString() ?? "None";
+    ModeStatus.Text = $"Selected: {selected} (index {ModeToggle.SelectedIndex})";
+}
+```
+
+## Icons
+
+`Icon` is shown normally and `SelectedIcon` replaces it while the item is selected.
+
+```xml
+<dev:SegmentedToggle AutomationProperties.Name="Collection" SelectedIndex="0">
+    <dev:SegmentedToggleItem Content="Favorites">
+        <dev:SegmentedToggleItem.Icon>
+            <FontIconSource FontSize="16" Glyph="&#xE734;" />
+        </dev:SegmentedToggleItem.Icon>
+        <dev:SegmentedToggleItem.SelectedIcon>
+            <FontIconSource FontSize="16" Glyph="&#xE735;" />
+        </dev:SegmentedToggleItem.SelectedIcon>
+    </dev:SegmentedToggleItem>
+</dev:SegmentedToggle>
+```
+
+## Badges
+
+```xml
+<!-- Badge accepts a number or True (a plain dot) -->
+<dev:SegmentedToggle AutomationProperties.Name="Mailbox" SelectedIndex="0">
+    <dev:SegmentedToggleItem x:Name="InboxItem" Badge="3" Content="Inbox" />
+    <dev:SegmentedToggleItem Content="Sent" />
+    <dev:SegmentedToggleItem Badge="True" Content="Drafts" />
+    <dev:SegmentedToggleItem Badge="128" Content="Spam" />
+</dev:SegmentedToggle>
+```
+
+```cs
+// A number shows a count badge
+InboxItem.Badge = 4;
+
+// null removes the badge
+InboxItem.Badge = null;
+
+// true shows a plain dot without a number
+InboxItem.Badge = true;
+```
+
+## Indicator styles
+
+```xml
+<dev:SegmentedToggle IndicatorStyle="Fill" SelectedIndex="0">...</dev:SegmentedToggle>
+<dev:SegmentedToggle IndicatorStyle="Underline" SelectedIndex="0">...</dev:SegmentedToggle>
+<dev:SegmentedToggle IndicatorStyle="Raised" SelectedIndex="0">...</dev:SegmentedToggle>
+<dev:SegmentedToggle IsCompact="True" SelectedIndex="0">...</dev:SegmentedToggle>
+```
+
+## Vertical rail
+
+```xml
+<dev:SegmentedToggle IndicatorStyle="Underline"
+                     Orientation="Vertical"
+                     SelectedIndex="0">
+    <dev:SegmentedToggleItem Content="Home" />
+    <dev:SegmentedToggleItem Content="Search" />
+    <dev:SegmentedToggleItem Badge="3" Content="Inbox" />
+    <dev:SegmentedToggleItem Content="Settings" />
+</dev:SegmentedToggle>
+```
+
+## Binding
+
+```xml
+<!-- ItemsSource: plain strings become the labels -->
+<dev:SegmentedToggle ItemsSource="{x:Bind Sizes}" SelectedIndex="1" />
+
+<!-- SelectedValuePath picks the property used as the value, Command runs on every change -->
+<dev:SegmentedToggle x:Name="ViewToggle"
+                     Command="{x:Bind ViewChangedCommand}"
+                     ItemsSource="{x:Bind Views}"
+                     SelectedValue="list"
+                     SelectedValuePath="Key" />
+
+<!-- Two controls stay in sync through a TwoWay SelectedValue binding -->
+<dev:SegmentedToggle IndicatorStyle="Underline"
+                     IsCompact="True"
+                     ItemsSource="{x:Bind Views}"
+                     SelectedValue="{x:Bind ViewToggle.SelectedValue, Mode=TwoWay}"
+                     SelectedValuePath="Key" />
+```
+
+```cs
+public IReadOnlyList<string> Sizes { get; } = ["Small", "Medium", "Large"];
+
+public IReadOnlyList<ViewOption> Views { get; } =
+[
+    new ViewOption("List", "list"),
+    new ViewOption("Grid", "grid"),
+    new ViewOption("Details", "details")
+];
+
+public IDelegateCommand ViewChangedCommand { get; }
+
+public MainPage()
+{
+    // The command receives the selected value as its parameter
+    ViewChangedCommand = DelegateCommand.Create(OnViewChanged);
+
+    InitializeComponent();
+}
+
+// Select an item by its value instead of its index
+ViewToggle.SelectedValue = "grid";
+
+// null clears the selection
+ViewToggle.SelectedValue = null;
+
+public sealed partial class ViewOption
+{
+    public ViewOption(string name, string key)
+    {
+        Name = name;
+        Key = key;
+    }
+
+    public string Name { get; }
+
+    // SelectedValuePath="Key"
+    public string Key { get; }
+
+    // The label shown in the toggle
+    public override string ToString() => Name;
+}
+```
+
+![SegmentedToggle](https://raw.githubusercontent.com/ghost1372/DevWinUI-Resources/refs/heads/main/DevWinUI-Docs/SegmentedToggle.gif)
+
+# Demo
+you can run [demo](https://github.com/Ghost1372/DevWinUI) and see this feature.
