@@ -47,6 +47,8 @@ export const devWinUISidebar = [
     {
       text: 'Controls', collapsed: true, items: [
         { text: 'Accordion', link: '/DevWinUI/controls/accordion/index' },
+        { text: 'AlignmentPicker', link: '/DevWinUI/controls/alignmentPicker/index' },
+        { text: 'AnalogClock', link: '/DevWinUI/controls/analogClock/index' },
         { text: 'AnimatedGradient', link: '/DevWinUI/controls/animatedGradient/index' },
         { text: 'AnimatedImage', link: '/DevWinUI/controls/animatedImage/index' },
         { text: 'AnimatedTextBlock', link: '/DevWinUI/controls/animatedTextBlock/index' },
@@ -144,12 +146,14 @@ export const devWinUISidebar = [
         { text: 'HomePageHeader', link: '/DevWinUI/controls/homePageHeader/index' },
         { text: 'HoneycombPanel', link: '/DevWinUI/controls/honeycombPanel/index' },
         { text: 'HorizontalScrollContainer', link: '/DevWinUI/controls/horizontalScrollContainer/index' },
+        { text: 'HotkeyBox', link: '/DevWinUI/controls/hotkeyBox/index' },
         { text: 'Hover3DCard', link: '/DevWinUI/controls/hover3DCard/index' },
         { text: 'ImageFrame', link: '/DevWinUI/controls/imageFrame/index' },
         { text: 'InfoCard', link: '/DevWinUI/controls/infoCard/index' },
         { text: 'InlineAutoCompleteTextBox', link: '/DevWinUI/controls/inlineAutoCompleteTextBox/index' },
         { text: 'IsEnabledTextBox', link: '/DevWinUI/controls/isEnabledTextBox/index' },
         { text: 'IssueLabel', link: '/DevWinUI/controls/issueLabel/index' },
+        { text: 'JoystickPad', link: '/DevWinUI/controls/joystickPad/index' },
         { text: 'KeyCharPresenter', link: '/DevWinUI/controls/keyCharPresenter/index' },
         { text: 'KeyVisual', link: '/DevWinUI/controls/keyVisual/index' },
         { text: 'KeyVisual2', link: '/DevWinUI/controls/keyVisual2/index' },
