@@ -248,6 +248,7 @@ export const devWinUISidebar = [
         { text: 'StorageRing', link: '/DevWinUI/controls/storageRing/index' },
         { text: 'StoreCarousel', link: '/DevWinUI/controls/storeCarousel/index' },
         { text: 'StoriesViewer', link: '/DevWinUI/controls/storiesViewer/index' },
+        { text: 'StreamGraph', link: '/DevWinUI/controls/streamGraph/index' },
         { text: 'SunburstChartHierarchy', link: '/DevWinUI/controls/sunburstChartHierarchy/index' },
         { text: 'SwitchPresenter', link: '/DevWinUI/controls/switchPresenter/index' },
         { text: 'TableOfContents', link: '/DevWinUI/controls/tableOfContents/index' },
@@ -278,6 +279,7 @@ export const devWinUISidebar = [
         { text: 'WelcomeHero', link: '/DevWinUI/controls/welcomeHero/index' },
         { text: 'WindowedContentDialog', link: '/DevWinUI/controls/windowedContentDialog/index' },
         { text: 'Windows 11 Settings Examples', link: '/DevWinUI/controls/windows11SettingsExamples/index' },
+        { text: 'WordCloud', link: '/DevWinUI/controls/wordCloud/index' },
         { text: 'WordWrapPanel', link: '/DevWinUI/controls/wordWrapPanel/index' },
         { text: 'WorldMap', link: '/DevWinUI/controls/worldMap/index' },
       ]
