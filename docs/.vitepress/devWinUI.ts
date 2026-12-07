@@ -192,6 +192,7 @@ export const devWinUISidebar = [
         { text: 'ParallaxTilt', link: '/DevWinUI/controls/parallaxTilt/index' },
         { text: 'Particle', link: '/DevWinUI/controls/particle/index' },
         { text: 'ParticleGlobe', link: '/DevWinUI/controls/particleGlobe/index' },
+        { text: 'PatternBackground', link: '/DevWinUI/controls/patternBackground/index' },
         { text: 'PerspectiveHost', link: '/DevWinUI/controls/perspectiveHost/index' },
         { text: 'PerspectiveZoom', link: '/DevWinUI/controls/perspectiveZoom/index' },
         { text: 'PinBox', link: '/DevWinUI/controls/pinBox/index' },
