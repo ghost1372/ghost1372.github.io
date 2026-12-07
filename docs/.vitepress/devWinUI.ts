@@ -252,6 +252,8 @@ export const devWinUISidebar = [
         { text: 'SplitCircle', link: '/DevWinUI/controls/splitCircle/index' },
         { text: 'SplitFlapDisplay', link: '/DevWinUI/controls/splitFlapDisplay/index' },
         { text: 'Spoiler', link: '/DevWinUI/controls/spoiler/index' },
+        { text: 'SpoilerBlock', link: '/DevWinUI/controls/spoilerBlock/index' },
+        { text: 'SpoilerTextBlock', link: '/DevWinUI/controls/spoilerTextBlock/index' },
         { text: 'SpotlightOverlay', link: '/DevWinUI/controls/spotlightOverlay/index' },
         { text: 'StarBorder', link: '/DevWinUI/controls/starBorder/index' },
         { text: 'Stars', link: '/DevWinUI/controls/stars/index' },
