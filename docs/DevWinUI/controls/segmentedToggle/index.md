@@ -17,17 +17,18 @@ title: SegmentedToggle
 |Command|ICommand|null|
 |CommandParameter|object|null|
 |Orientation|Orientation|Horizontal|
-|IndicatorStyle|SegmentedToggleIndicatorStyle|Fill|
+|Kind|SegmentedToggleKind|Fill|
+|BackgroundStyle|SegmentedToggleBackgroundStyle|Soft|
 |IconPlacement|SegmentedToggleIconPlacement|Left|
-|UnderlinePlacement|SegmentedToggleUnderlinePlacement|Bottom|
-|IsUnderlineTrackVisible|bool|true|
-|IsRailTrackVisible|bool|true|
+|IndicatorPlacement|SegmentedToggleIndicatorPlacement|Bottom|
+|IndicatorSize|SegmentedToggleIndicatorSize|Small|
+|ShowSelectionIndicator|bool|true|
+|ShowUnderlineTrack|bool|true|
 |IsCompact|bool|false|
-|SelectionIndicatorBrush|Brush|null|
-|IsSelectionAnimationEnabled|bool|true|
-|IsElasticIndicatorEnabled|bool|true|
-|IsSpotlightEnabled|bool|true|
-|IsDragSelectionEnabled|bool|true|
+|SelectionIndicatorBrush|Brush|Accent brush (from the default style)|
+|AnimationKind|SegmentedToggleAnimationKind|Elastic|
+|IsSpotlightEnabled|bool|false|
+|IsDragSelectionEnabled|bool|false|
 
 ## Events
 
@@ -39,12 +40,30 @@ title: SegmentedToggle
 
 | Enum | Values |
 |-|-|
-|SegmentedToggleIndicatorStyle|Fill, Underline, Raised|
+|SegmentedToggleKind|Standard, Fill, Underline|
+|SegmentedToggleBackgroundStyle|Soft, Outlined|
 |SegmentedToggleIconPlacement|Left, Top|
-|SegmentedToggleUnderlinePlacement|Bottom, Top, Left, Right|
+|SegmentedToggleIndicatorPlacement|Bottom, Top, Left, Right|
+|SegmentedToggleIndicatorSize|Large, Small|
+|SegmentedToggleAnimationKind|None, Slide, Elastic, Bounce, Pulse, Fade|
 
-> [!NOTE]
-> With `Orientation="Vertical"` and `IndicatorStyle="Underline"` the control becomes a side rail, and `IsRailTrackVisible` controls its track.
+- `BackgroundStyle` applies to the `Fill` and `Standard` kinds.
+- `IndicatorPlacement` and `IndicatorSize` apply to the underline (`Underline` kind) and the accent bar (`Standard` kind). Use `Bottom` or `Top` when horizontal, `Left` or `Right` when vertical.
+- `ShowSelectionIndicator="False"` hides the fill, underline or accent bar. The `Standard` kind keeps its raised background.
+- `ShowUnderlineTrack` applies to the `Underline` kind in both orientations.
+
+| AnimationKind | Behavior |
+|-|-|
+|None|The indicator jumps to the new item.|
+|Slide|Plain slide.|
+|Elastic|Stretches when jumping two or more items, otherwise slides.|
+|Bounce|Overshoots and settles with a spring.|
+|Pulse|Slides and briefly scales up.|
+|Fade|Fades in at the new item.|
+
+## Keyboard
+
+Left and Right (horizontal) or Up and Down (vertical) move the selection. Home and End select the first and last enabled item.
 
 # SegmentedToggleItem
 
@@ -58,20 +77,13 @@ title: SegmentedToggle
 |Badge|object|null|
 |IsSelected|bool|false|
 
-`Badge` accepts a number (count badge), `True` (a plain dot) or `null` (no badge).
+`Badge` accepts a number (count badge), `True` or a negative number (a plain dot), or `null`, `0` or `False` (no badge). Numeric and boolean strings work too.
 
 # Example
 
 ```xml
 <dev:SegmentedToggle x:Name="MainToggle"
                      AutomationProperties.Name="View"
-                     IconPlacement="Left"
-                     IndicatorStyle="Fill"
-                     IsCompact="False"
-                     IsDragSelectionEnabled="True"
-                     IsElasticIndicatorEnabled="True"
-                     IsSelectionAnimationEnabled="True"
-                     IsSpotlightEnabled="True"
                      SelectedIndex="0">
     <dev:SegmentedToggleItem Content="Home">
         <dev:SegmentedToggleItem.Icon>
@@ -153,19 +165,32 @@ InboxItem.Badge = null;
 InboxItem.Badge = true;
 ```
 
-## Indicator styles
+## Kinds and background styles
 
 ```xml
-<dev:SegmentedToggle IndicatorStyle="Fill" SelectedIndex="0">...</dev:SegmentedToggle>
-<dev:SegmentedToggle IndicatorStyle="Underline" SelectedIndex="0">...</dev:SegmentedToggle>
-<dev:SegmentedToggle IndicatorStyle="Raised" SelectedIndex="0">...</dev:SegmentedToggle>
-<dev:SegmentedToggle IsCompact="True" SelectedIndex="0">...</dev:SegmentedToggle>
+<dev:SegmentedToggle Kind="Fill" SelectedIndex="0">...</dev:SegmentedToggle>
+<dev:SegmentedToggle Kind="Standard" BackgroundStyle="Outlined" SelectedIndex="0">...</dev:SegmentedToggle>
+<dev:SegmentedToggle Kind="Underline" SelectedIndex="0">...</dev:SegmentedToggle>
+```
+
+## Indicator
+
+```xml
+<dev:SegmentedToggle Kind="Underline" IndicatorSize="Large" SelectedIndex="0">...</dev:SegmentedToggle>
+<dev:SegmentedToggle Kind="Standard" IndicatorPlacement="Top" SelectedIndex="0">...</dev:SegmentedToggle>
+<dev:SegmentedToggle Kind="Underline" ShowUnderlineTrack="False" SelectedIndex="0">...</dev:SegmentedToggle>
+```
+
+## Animation
+
+```xml
+<dev:SegmentedToggle AnimationKind="Bounce" SelectedIndex="0">...</dev:SegmentedToggle>
 ```
 
 ## Vertical rail
 
 ```xml
-<dev:SegmentedToggle IndicatorStyle="Underline"
+<dev:SegmentedToggle Kind="Underline"
                      Orientation="Vertical"
                      SelectedIndex="0">
     <dev:SegmentedToggleItem Content="Home" />
@@ -189,7 +214,7 @@ InboxItem.Badge = true;
                      SelectedValuePath="Key" />
 
 <!-- Two controls stay in sync through a TwoWay SelectedValue binding -->
-<dev:SegmentedToggle IndicatorStyle="Underline"
+<dev:SegmentedToggle Kind="Underline"
                      IsCompact="True"
                      ItemsSource="{x:Bind Views}"
                      SelectedValue="{x:Bind ViewToggle.SelectedValue, Mode=TwoWay}"
@@ -222,6 +247,7 @@ ViewToggle.SelectedValue = "grid";
 // null clears the selection
 ViewToggle.SelectedValue = null;
 
+[WinRT.GeneratedBindableCustomProperty]
 public sealed partial class ViewOption
 {
     public ViewOption(string name, string key)
