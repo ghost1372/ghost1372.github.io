@@ -31,7 +31,7 @@ title: UacStyleDialogWindow
 |CloseButtonAccessKey|
 |CanResize|
 |HasTitleBar|
-|Owner|
+|OwnerAppWindow|
 |FlowDirection|
 |MinHeight|
 |MinWidth|
@@ -66,7 +66,7 @@ UacStyleDialogWindow dialog = new()
     SecondaryButtonContent = "YourSecondaryButtonText",
     CloseButtonContent = "YourCloseButtonText",
     DefaultButton = ContentDialogButton.Primary,
-    Owner = App.Current.MainWindow
+    OwnerAppWindow = App.Current.MainWindow.AppWindow
 };
 await dialog.ShowDialogAsync();
 ```

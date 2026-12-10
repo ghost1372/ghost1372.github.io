@@ -32,7 +32,7 @@ title: WindowedContentDialog
 |CloseButtonAccessKey|
 |CanResize|
 |HasTitleBar|
-|Owner|
+|OwnerAppWindow|
 |FlowDirection|
 |MinHeight|
 |MinWidth|
@@ -63,7 +63,7 @@ WindowedContentDialog dialog = new()
     SecondaryButtonContent = "YourSecondaryButtonText",
     CloseButtonContent = "YourCloseButtonText",
     DefaultButton = ContentDialogButton.Primary,
-    Owner = App.Current.MainWindow
+    OwnerAppWindow = App.Current.MainWindow.AppWindow
 };
 ContentDialogResult result = await dialog.ShowAsync();
 var result = result.ToString();
