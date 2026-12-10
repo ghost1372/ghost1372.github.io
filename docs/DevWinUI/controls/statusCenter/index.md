@@ -19,6 +19,8 @@ A status center that tracks the progress of operations, from long-running tasks 
 |IsOperationProgressIndeterminate|
 |InfoBadgeValue|
 |InfoBadgeState|
+|ItemTemplate|
+|ItemTemplateSelector|
 
 > [!NOTE]
 > `ShowProgressRing`, `AverageOperationProgressValue`, `IsOperationProgressIndeterminate`, `InfoBadgeValue` and `InfoBadgeState` are read-only state mirrors for the control template.
@@ -46,6 +48,9 @@ The flyout panel hosted inside `StatusCenterButton`.
 |EmptyStateVisibility|
 |NoItemsText|
 |SizeUnitFormat|
+|ItemTemplate|
+|ItemTemplateSelector|
+|DefaultItemTemplate|
 
 ### Methods
 
@@ -121,6 +126,7 @@ public StatusCenterItem AddCard(
 |ItemKind|Visual state of the card.|
 |ItemIconKind|Built-in icon kind.|
 |IconSource|Custom icon; accepts `PathIconSource`, `FontIconSource`, `BitmapIconSource`, `SymbolIconSource`, or `AnimatedIconSource`. For `FontIconSource`, set `FontSize` to `16`.|
+|IconElement|The rendered `IconElement` for `IconSource`; used by item templates to display the card icon.|
 |IconBackgroundCircleBorderOpacity|Opacity of the icon background circle.|
 |OperationReturnResult|The card's `ReturnResult` state.|
 |TotalItemsCount|Number of items in the operation.|
