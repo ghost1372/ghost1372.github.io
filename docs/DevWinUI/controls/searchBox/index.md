@@ -146,18 +146,6 @@ private void Search_MenuItemInvoked(object sender, SearchMenuItemEventArgs e)
 <dev:SearchBox ItemTemplate="{StaticResource MyResultTemplate}" />
 ```
 
-### Text resources
-
-Button texts are resources, so they can be changed or localized without code.
-
-| Key | Default | Used for |
-| --- | --- | --- |
-| `SearchBoxOpenButtonText` | `Open` | The Open button in the flyout. |
-| `SearchBoxItemMoreText` | `More options` | Name and tooltip of the More button on a row. |
-| `SearchBoxItemOpenText` | `Open` | Name and tooltip of the Open button on a row. |
-
-Define the same key in a dictionary closer to the control than the library defaults, such as a page or parent element `Resources`. A definition in `App.xaml` may not take priority over the library's own dictionary.
-
 ### Style resources
 
 Sizing, spacing and corner radii are resources and can be overridden the same way.
