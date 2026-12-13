@@ -196,23 +196,6 @@ The control style is `DefaultAlignmentPickerStyle` and the cell style is `Defaul
 
 The color resources are defined for the `Default`, `Light` and `HighContrast` themes. High contrast uses system colors.
 
-The default names are also resources (`x:String`), so you can change or translate them for the whole app.
-
-|Resource|Default|
-|-|-|
-|AlignmentPickerTopLeftName|`Top left`|
-|AlignmentPickerTopCenterName|`Top center`|
-|AlignmentPickerTopRightName|`Top right`|
-|AlignmentPickerMiddleLeftName|`Middle left`|
-|AlignmentPickerCenterName|`Center`|
-|AlignmentPickerMiddleRightName|`Middle right`|
-|AlignmentPickerBottomLeftName|`Bottom left`|
-|AlignmentPickerBottomCenterName|`Bottom center`|
-|AlignmentPickerBottomRightName|`Bottom right`|
-|AlignmentPickerRowNameFormat|`Row {0}`|
-|AlignmentPickerColumnNameFormat|`Column {0}`|
-|AlignmentPickerCellNameFormat|`Row {0}, column {1}`|
-
 ### Cell control
 
 The cells are `AlignmentPickerCell` controls. It is a `ToggleButton` that cannot be toggled by itself, only the picker changes which cell is checked. It has two read-only properties, `Row` and `Column` (zero-based). `CellStyle` is applied to every cell.
