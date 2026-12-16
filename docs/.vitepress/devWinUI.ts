@@ -345,6 +345,7 @@ export const devWinUISidebar = [
       text: 'Common', collapsed: true, items: [
         { text: 'Barcode', link: '/DevWinUIBase/common/barcode/index' },
         { text: 'ColorAnalyzer', link: '/DevWinUIBase/common/colorAnalyzer/index' },
+        { text: 'CollectionView', link: '/DevWinUIBase/common/collectionView/index' },
         { text: 'CompositionAnimationController', link: '/DevWinUIBase/common/compositionAnimationController/index' },
         { text: 'ContrastAnalyzer', link: '/DevWinUIBase/common/contrastAnalyzer/index' },
         { text: 'ControlTokenManager', link: '/DevWinUIBase/common/controlTokenManager/index' },
