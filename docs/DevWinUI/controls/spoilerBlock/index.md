@@ -249,7 +249,7 @@ spoiler.GroupMode = SpoilerBlockGroupMode.Exclusive;
 </dev:SpoilerBlock>
 ```
 
-![SpoilerBlock](https://raw.githubusercontent.com/ghost1372/DevWinUI-Resources/refs/heads/main/DevWinUI-Docs/Win2d/SpoilerBlock.gif)
+![SpoilerBlock](https://raw.githubusercontent.com/ghost1372/DevWinUI-Resources/refs/heads/main/DevWinUI-Docs/SpoilerBlock.gif)
 
 # Demo
 you can run [demo](https://github.com/Ghost1372/DevWinUI) and see this feature.
