@@ -88,7 +88,7 @@ LinkSpoiler.LinkClicked += (s, e) =>
 };
 ```
 
-![SpoilerTextBlock](https://raw.githubusercontent.com/ghost1372/DevWinUI-Resources/refs/heads/main/DevWinUI-Docs/Win2d/SpoilerTextBlock.gif)
+![SpoilerTextBlock](https://raw.githubusercontent.com/ghost1372/DevWinUI-Resources/refs/heads/main/DevWinUI-Docs/SpoilerTextBlock.gif)
 
 # Demo
 you can run [demo](https://github.com/Ghost1372/DevWinUI) and see this feature.
