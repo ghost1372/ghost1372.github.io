@@ -2,6 +2,84 @@
 title: Welcome to DevWinUI Release Notes
 ---
 
+# Version 12.0.0
+🚀 DevWinUI v12.0.0 — A New Era Begins!
+
+🔥 46+ New Controls. Powerful New Features. Limitless Possibilities.
+
+This isn't just another update. This is one of the biggest milestones in DevWinUI's journey!
+
+We've pushed the boundaries further than ever, bringing an incredible collection of brand-new controls, powerful components, and long-awaited features to make building Windows applications with WinUI more exciting, flexible, and effortless.
+
+✨ What's New?
+
+🎨 An incredible collection of 46+ brand-new controls.
+
+🌍 Localization support for DevWinUI controls.
+
+🛠️ Countless refinements, enhancements, and bug fixes.
+
+From beautiful charts and advanced data visualizations to interactive components, creative UI elements, productivity tools, and entirely new ways to interact with your applications — v12.0.0 brings a whole new level of possibilities to DevWinUI.
+
+💜 And this is only the beginning.
+
+DevWinUI keeps growing, evolving, and pushing forward. There are still plenty of ideas, experiments, and exciting features waiting to become reality.
+
+Thank you to everyone who supports, uses, contributes to, and believes in this project.
+
+The journey continues. The possibilities are endless. Welcome to DevWinUI v12.0.0! 🚀
+
+- Add BottomSheet
+- Add ChordDiagramGroup
+- Add Drawer
+- Add DropCapTextLarge
+- Add FontPicker
+- Add SpotlightOverlay
+- Add BatteryIndicator
+- Add SignalStrength
+- Add TypingIndicator
+- Add SunburstChartHierachy
+- Add ThermometerGaugeLiquid
+- Add MinimapScrollViewer
+- Add SankeyDiagram
+- Add NetworkGraphForce
+- Add SpeedDial
+- Add GradientEditor
+- Add Heatmap
+- Add WordCloud
+- Add StremGraph
+- Add StoriesViewer
+- Add EasingPicker
+- Add AlignmentPicker
+- Add AnalogClock
+- Add HotkeyBox
+- Add JoystickPad
+- Add PatternBackground
+- Add RadialMenu
+- Add ScratchCard
+- Add SplitFlapDisplay
+- Add KeyframeTimeline
+- Add WeekStrip
+- Add MdiHost
+- Add DotMatrixDisplay
+- Add SevenSegmentDisplay
+- Add BackToTop
+- Add Chip
+- Add MultiSelectComboBox
+- Add ScreenRuler
+- Add SegmentedToggle
+- Add Sparkline
+- Add TimeSpanPicker
+- Add PointerOverlay
+- Add TreemapChart
+- Add SpoilerBlock
+- Add SpoilerTextBlock
+- Add CollectionView
+- Add Support Localization for Controls
+- Improve StatusCenter
+- Fix Growl Window Activating
+- Fix Some Bugs
+
 # Version 11.2.0
 Add new Properties for BorderBeam
 Improve and Fix Growl
