@@ -2,12 +2,7 @@
 title: StringsPropertyGenerator
 ---
 
-Use this generator to create a class containing all keys and values from the `Resources.resw` file or any resw file which has `Resources` keyword in its name.(eg: `Resources.Error.resw`)
-
 This generator reads the `Resources\en-US\resources.resw` file and extracts each key.
-The result is a generated class similar to the following:
-
-The generator locates the `.resw` files by filtering for `en-US\Resources`, so make sure your `.resw` file is placed inside the `en-US` folder and has a `Resources` in its name. Otherwise, the generator will not be able to find it.
 
 # How To Use it?
 
@@ -16,7 +11,6 @@ Just add an `AdditionalFiles` entry to your .csproj.
 ```xml
 <ItemGroup>
   <AdditionalFiles Include="Strings\en-US\Resources.resw" Link="%(RecursiveDir)%(Filename)%(Extension)" Visible="false"/>
-  <!-- OR  <AdditionalFiles Include="Strings\en-US\Resources.Error.resw" Link="%(RecursiveDir)%(Filename)%(Extension)" Visible="false"/> -->
 </ItemGroup>
 ```
 
@@ -65,3 +59,38 @@ public sealed partial class Strings
     public const string AboutUsSettingPage_ReleaseNote_Content = "AboutUsSettingPage_ReleaseNote/Content";
 }
 ```
+
+## Multiple resource files
+
+`StringsPropertyGenerator` supports any number of default-language (`en-US`) `.resw` files, with any file name. All keys are merged into one `Strings` class:
+
+```xml
+<ItemGroup>
+  <AdditionalFiles Include="MyControl\Strings\en-US\Resources.resw" Link="%(RecursiveDir)%(Filename)%(Extension)" Visible="false"/>
+  <AdditionalFiles Include="MyControl2\Strings\en-US\Resources.resw" Link="%(RecursiveDir)%(Filename)%(Extension)" Visible="false"/>
+  <AdditionalFiles Include="MyControl3\Strings\en-US\Error.resw" Link="%(RecursiveDir)%(Filename)%(Extension)" Visible="false"/>
+  <AdditionalFiles Include="MyControl3\Strings\en-US\Resources.resw" Link="%(RecursiveDir)%(Filename)%(Extension)" Visible="false"/>
+</ItemGroup>
+```
+
+| Id | Severity | Meaning |
+|----|----------|---------|
+| `DEVGEN1003` | Error | The same key is defined more than once in the same class. The duplicate is skipped. |
+| `DEVGEN1004` | Warning | The same file (same path, only the language folder differs, e.g. `en-US` and `fa-IR`) is listed in `AdditionalFiles`. Only `en-US` is used, translations do not need to be listed. |
+
+| `DEVGEN1005` | Warning | `StringsClassName` is not a valid C# identifier. `Strings` is used instead. |
+
+### Multiple classes
+
+By default every file generates into `Strings`. Add `StringsClassName` metadata to generate a file into its own class. Files that share a class name are merged into it, and duplicate keys are only checked per class:
+
+```xml
+<ItemGroup>
+  <AdditionalFiles Include="MyControl\Strings\en-US\Resources.resw" StringsClassName="MyControlStrings" Link="%(RecursiveDir)%(Filename)%(Extension)" Visible="false"/>
+  <AdditionalFiles Include="MyControl2\Strings\en-US\Resources.resw" StringsClassName="MyControl2Strings" Link="%(RecursiveDir)%(Filename)%(Extension)" Visible="false"/>
+  <AdditionalFiles Include="MyControl3\Strings\en-US\Error.resw" StringsClassName="ErrorStrings" Link="%(RecursiveDir)%(Filename)%(Extension)" Visible="false"/>
+  <AdditionalFiles Include="MyControl3\Strings\en-US\Resources.resw" Link="%(RecursiveDir)%(Filename)%(Extension)" Visible="false"/> <!-- Strings -->
+</ItemGroup>
+```
+
+Severities can be changed in `.editorconfig`, e.g. `dotnet_diagnostic.DEVGEN1004.severity = error`.
