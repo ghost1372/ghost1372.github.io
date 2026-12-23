@@ -107,6 +107,14 @@ const members = [
       { icon: 'github', link: 'https://github.com/YBTopaz8' },
     ]
   },
+  {
+    avatar: 'https://avatars.githubusercontent.com/u/32069256?v=4',
+    name: 'dhyabi2',
+    title: 'Contributer',
+    links: [
+      { icon: 'github', link: 'https://github.com/dhyabi2' },
+    ]
+  },
 ]
 const sortedMembers = [
   ...members.filter(member => member.title === 'Creator'),
