@@ -27,6 +27,7 @@ QR code generation library with SVG, PNG, and console renderers. Implements the 
 |OneTimePassword|
 |Bitcoin|
 |SepaPayment|
+|Nano|
 
 ## Methods
 
