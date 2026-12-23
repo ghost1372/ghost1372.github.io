@@ -95,6 +95,8 @@ A `ChipGroup` can hold static `Chip` children or be bound to a collection with `
 |InputPlaceholderText|string|Empty|
 |Suggestions|object|null|
 |AllowDuplicates|bool|false|
+|SubmitOnLostFocus|bool|false|
+|RemoveOnRequest|bool|false|
 |CanReorderChips|bool|false|
 |AllowChipTransfer|bool|false|
 |OverflowAutomationNameFormat|string|Show {0} more|
@@ -122,7 +124,7 @@ The `Default*` properties apply to every chip in the group. A value set directly
 |-|-|-|
 |SelectionChanged|ChipSelectionChangedEventArgs (`AddedItems`, `RemovedItems`)|Selection changed.|
 |ChipClick|ChipClickEventArgs (`Chip`, `Item`)|A clickable chip was clicked.|
-|ChipRemoveRequested|ChipRemoveRequestedEventArgs (`Chip`, `Item`)|A remove button was pressed. The group does not remove the item for you.|
+|ChipRemoveRequested|ChipRemoveRequestedEventArgs (`Chip`, `Item`)|Removal of a chip was requested. The group removes the item only when `RemoveOnRequest` is `true`.|
 |ChipEditCommitting|ChipEditCommittingEventArgs (`Chip`, `Item`, `OldText`, `NewText`, `Cancel`, `Handled`)|An inline edit is about to be applied.|
 |ChipSubmitted|ChipSubmittedEventArgs (`Text`, `Item`, `Cancel`, `Handled`)|Text was submitted from the input box. Set `Item` to add a custom object instead of the text.|
 |ChipMoving|ChipMovingEventArgs (`Item`, `Source`, `Target`, `OldIndex`, `NewIndex`, `Cancel`, `Handled`)|A chip is being reordered or moved to another group.|
@@ -201,6 +203,14 @@ private void Tags_ChipRemoveRequested(object? sender, ChipRemoveRequestedEventAr
 }
 ```
 
+With `RemoveOnRequest` the group removes the item itself, so no event handler is needed. `ChipRemoveRequested` is still raised, but don't remove the item there.
+
+```xml
+<dev:ChipGroup DefaultIsRemovable="True"
+               ItemsSource="{x:Bind Tags}"
+               RemoveOnRequest="True" />
+```
+
 ## Input with suggestions
 
 ```xml
@@ -224,6 +234,23 @@ public string[] SuggestedTags { get; } = ["Accessibility", "Animation", "Composi
 
 // Allow the same tag twice
 group.AllowDuplicates = true;
+```
+
+## Submit on lost focus
+
+Text is submitted when you press Enter or type a comma. Set `SubmitOnLostFocus` to also submit leftover text when the input box loses focus. `ChipSubmitted` and the duplicate check still apply.
+
+```xml
+<dev:ChipGroup InputPlaceholderText="Add an email address"
+               IsInputEnabled="True"
+               ItemsSource="{x:Bind Emails}"
+               RemoveOnRequest="True"
+               DefaultIsRemovable="True"
+               SubmitOnLostFocus="True" />
+```
+
+```cs
+public ObservableCollection<string> Emails { get; } = [];
 ```
 
 ## Reorder and move between groups
