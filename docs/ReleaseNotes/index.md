@@ -2,6 +2,15 @@
 title: Welcome to DevWinUI Release Notes
 ---
 
+# Version 12.1.0
+- Add `Nano` payload for `QRCodePayload`
+- Add `SubmitOnLostFocus` and `RemoveOnRequest`
+- Fix LoadingIndicator IL Trim
+- Fix SelectorBarSegmented crashes with a layout cycle at 175% display scale (ARM64)
+
+# Version 12.0.1
+- Fix Roadmap and SearchBox crash
+
 # Version 12.0.0
 🚀 DevWinUI v12.0.0 — A New Era Begins!
 
